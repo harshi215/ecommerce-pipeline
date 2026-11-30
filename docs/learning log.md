@@ -41,7 +41,16 @@
 
 ## Day 6: GROUP BY, HAVING, and window review
 
-- GROUP BY collapses rows into one row per group. Every selected column must be in the GROUP BY or inside an aggregate like SUM or COUNT.
-- WHERE filters rows before grouping. HAVING filters groups after aggregation, so I use HAVING for conditions like COUNT(*) > 100.
+GROUP BY collapses rows into one row per group. Every selected column must be in the GROUP BY or inside an aggregate like SUM or COUNT.
+- WHERE filters rows before grouping. HAVING filters groups after aggregation.
 - A window function keeps every row. GROUP BY collapses them.
 - I can't filter a window function directly in WHERE, so I put it in a CTE first, then filter in the outer query.
+- Text dates need a cast (::timestamp) before DATE_TRUNC will work.
+
+## Day 7: What a star schema is
+
+- A star schema has one central fact table that records events, surrounded by dimension tables that describe them.
+- A fact table holds IDs and numbers for each event, such as order amounts and dates.
+- A dimension table holds descriptive attributes, such as customer city or product category.
+- The grain is the most important decision: it defines what one row in the fact table represents.
+- A surrogate key is a simple number I create to identify each dimension row, instead of relying on source IDs.
