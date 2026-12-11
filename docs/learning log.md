@@ -54,3 +54,17 @@ GROUP BY collapses rows into one row per group. Every selected column must be in
 - A dimension table holds descriptive attributes, such as customer city or product category.
 - The grain is the most important decision: it defines what one row in the fact table represents.
 - A surrogate key is a simple number I create to identify each dimension row, instead of relying on source IDs.
+
+## Day 8: Building the first star schema tables
+
+- The fact table `fact_order_items` has one row per item in an order, so it has 112,650 rows, the same as `order_items`. Joins that don't duplicate rows keep the count the same.
+- `DISTINCT` removes repeated customer rows, but it can't remove a customer who has two different states in the source.
+- I found 39 customers with two states. Their `customer_unique_id` isn't unique in `dim_customer` yet. I'll test for this with dbt on Day 35.
+- The SQL file `star_schema.sql` crashed the local PostgreSQL server twice when it created some tables, so I'm checking that cause separately.
+
+## Day 9: dim_date and slowly changing dimensions
+
+- A date dimension has one row per day, with columns like year, month, and weekday. Reports can group by these without date functions in every query.
+- A slowly changing dimension (SCD) handles attributes that change over time. Type 1 overwrites the old value. Type 2 adds a new row and keeps history.
+- The 39 customers with two states are a Type 2 problem: I'd need dates to know which state is current.
+- `dim_date` has 774 rows, from 2016-09-04 to 2018-10-17. The SQL version crashed the server, so I built it with a pandas script instead.
