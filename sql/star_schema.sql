@@ -41,3 +41,20 @@ JOIN orders AS o
     ON i.order_id = o.order_id
 JOIN customers AS c
     ON o.customer_id = c.customer_id;
+
+-- Date dimension: one row for each day between the first and last order
+-- DROP TABLE IF EXISTS dim_date CASCADE;
+-- CREATE TABLE dim_date AS
+-- SELECT
+--     TO_CHAR(d, 'YYYYMMDD')::int AS date_key,            -- e.g. 20171114
+--     d::date AS full_date,
+--     EXTRACT(YEAR FROM d)::int AS year,
+--     EXTRACT(MONTH FROM d)::int AS month,
+--     TRIM(TO_CHAR(d, 'Month')) AS month_name,            -- TRIM removes the padding spaces
+--     EXTRACT(ISODOW FROM d)::int AS day_of_week,         -- 1 = Monday, 7 = Sunday
+--     EXTRACT(ISODOW FROM d) IN (6, 7) AS is_weekend
+-- FROM generate_series(
+--     (SELECT MIN(order_purchase_timestamp::timestamp)::date FROM orders),
+--     (SELECT MAX(order_purchase_timestamp::timestamp)::date FROM orders),
+--     INTERVAL '1 day'                                    -- one day per step
+-- ) AS d;
